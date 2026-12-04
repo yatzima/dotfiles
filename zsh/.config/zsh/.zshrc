@@ -4,6 +4,10 @@ if [ "$TMUX" = "" ]; then tmux; fi
 # Ruby Mise stuff
 eval "$(mise activate zsh)"
 
+# Some practical aliases
+alias cdproj='cd ~/Projects/'
+alias cddot='cd ~/Projects/dotfiles/'
+
 # Source Plugins
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
