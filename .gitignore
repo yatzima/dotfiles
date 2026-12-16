@@ -4,10 +4,12 @@
 # Ignore mac-files
 *.DS_Store
 
-# Ignore plugins folder in Tmux
+# Ignore plugins folder
 tmux/.config/tmux/plugins
+yazi/.config/yazi/plugins
 
 # Ignore zsh stuff
 .zsh_history
 .zprofile
 .zcompdump
+.zcompdump.*
