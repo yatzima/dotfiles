@@ -1,16 +1,42 @@
+# Activating Vi Mode
+bindkey -v
+export KEYTIMEOUT=1
+
+uv_nvim() {
+  if [ -f pyproject.toml ] && grep -q "^\[project\]" pyproject.toml && command -v uv &>/dev/null; then
+    uv run nvim "$@"
+  else
+    nvim "$@"
+  fi
+}
+alias nv=uv_nvim
+alias lg=lazygit
+
 # Start Tmux
 if [ "$TMUX" = "" ]; then tmux; fi
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+eval "$(direnv hook zsh)"
+
+
 
 # Ruby Mise stuff
 eval "$(mise activate zsh)"
 
 # Some practical aliases
-alias cdproj='cd ~/Projects/'
-alias cddot='cd ~/Projects/dotfiles/'
+alias cdproj="cd ~/Projects/"
+alias cddot="cd ~/Projects/dotfiles/"
+alias cdconf="cd ~/.config/"
+alias cdaoc="cd ~/Projects/advent-of-code/"
 
 # Source Plugins
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Bind key Ctrl-l to accept zsh-autosuggestions
+bindkey '^L' autosuggest-accept
+# Bind key Ctrl-k and Ctrl-j to scroll up/down in zsh history
+bindkey '^K' up-line-or-history
+bindkey '^J' down-line-or-history
 
 # Set up zsh prompt style
 fpath=(~/.config/zsh/ $fpath)
@@ -44,13 +70,6 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey -M vicmd v edit-command-line
 # bindkey '\C-x\C-e' edit-command-line
-
-# Activating Vi Mode
-bindkey -v
-export KEYTIMEOUT=1
-
-# Bind key Ctrl-l to accept zsh-autosuggestions
-bindkey '^L' autosuggest-accept
 
 cursor_mode() {
     # See https://ttssh2.osdn.jp/manual/4/en/usage/tips/vim.html for cursor shapes
