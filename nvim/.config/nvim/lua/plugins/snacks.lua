@@ -248,6 +248,18 @@ return {
 			desc = "Find Git Files",
 		},
 		{
+			"<leader>fw",
+			function()
+				Snacks.picker.files({
+					pattern = function(picker)
+						return picker:word()
+					end,
+				})
+			end,
+			desc = "Find File (Word/Selection)",
+			mode = { "n", "x" },
+		},
+		{
 			"<leader>fp",
 			function()
 				Snacks.picker.projects()
