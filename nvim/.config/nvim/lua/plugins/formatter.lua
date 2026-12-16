@@ -23,7 +23,7 @@ return {
 		-- Define your formatters
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = { "isort", "black" },
+			python = { "ruff_format" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 			ruby = { "rubocop" },
 		},
