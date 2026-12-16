@@ -16,16 +16,16 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 })
 
 -- Highlight when yanking (copying) text - Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
+--  See `:help vim.hl.hl_op()`
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = augroup("highlight_yank"),
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
--- Togggle relative number when entering Insert and Command mode
+-- Toggle relative number when entering Insert and Command mode
 local numbertoggle = vim.api.nvim_create_augroup("numbertoggle", { clear = true })
 
 -- Filetypes where relative numbers should not toggle
