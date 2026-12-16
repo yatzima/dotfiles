@@ -36,7 +36,6 @@ require("lazy").setup({
 	{ import = "plugins.lsp" },
 	{ import = "plugins.mini" },
 	{ import = "plugins.treesitter" },
-	{ import = "plugins.bufferline" },
 	{ import = "plugins.guess-indent" },
 	{ import = "plugins.persistence" },
 	{ import = "plugins.strudel" },
