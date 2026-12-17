@@ -2,4 +2,4 @@
 show_hidden = true
 
 [plugin]
-prepend_previewers = [{ name = "*.ipynb", run = "nbpreview" }]
+prepend_previewers = [{ url = "*.ipynb", run = "nbpreview" }]
