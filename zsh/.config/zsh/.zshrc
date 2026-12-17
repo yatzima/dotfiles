@@ -17,8 +17,6 @@ if [ "$TMUX" = "" ]; then tmux; fi
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 eval "$(direnv hook zsh)"
 
-
-
 # Ruby Mise stuff
 eval "$(mise activate zsh)"
 
