@@ -240,29 +240,8 @@ return {
 				ruby_lsp = {
 					settings = {
 						rubyLsp = {
-							-- Enable semantic highlighting
-							enabledFeatures = {
-								"codeActions",
-								"codeLens",
-								"completion",
-								"definition",
-								"diagnostics",
-								"documentHighlights",
-								"documentLink",
-								"documentSymbols",
-								"foldingRanges",
-								"formatting",
-								"hover",
-								"inlayHint",
-								"onTypeFormatting",
-								"references",
-								"rename",
-								"selectionRanges",
-								"semanticHighlighting",
-								"signatureHelp",
-								"workspaceSymbol",
-							},
-							formatter = "auto", -- Uses .rubocop.yml if present
+							formatter = "standard", -- Uses .rubocop.yml if present
+							linter = "standard", -- Uses .rubocop.yml if present
 						},
 					},
 				},

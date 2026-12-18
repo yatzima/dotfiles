@@ -85,9 +85,10 @@ return {
 
 		-- load .vscode/launch.json if present
 		local vscode = require("dap.ext.vscode")
-		local json = require("plenary.json")
 		vscode.json_decode = function(str)
-			return vim.json.decode(json.json_strip_comments(str))
+			-- Strip comments from JSON string before decoding
+			local stripped = str:gsub("//.*", ""):gsub("%/%*.-*%/", "")
+			return vim.json.decode(stripped)
 		end
 
 		-- nvim-dap uses the legacy sign API, which snacks statuscolumn ignores on

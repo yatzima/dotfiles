@@ -66,19 +66,9 @@ map("v", "p", '"_dP', { desc = "Paste without yanking" })
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 
--- Center screen when scrolling
--- DOESN'T WORK WELL WITH SNACKS.NVIM
--- map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
--- map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
-
 -- Center screen when searching
 map("n", "n", "nzzzv", { desc = "Next search result" })
 map("n", "N", "Nzzzv", { desc = "Previous search result" })
-
--- Formatting
-map({ "n", "x" }, "<leader>cf", function()
-	require("conform").format({ async = true })
-end, { desc = "Format code" })
 
 -- Buffers
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
